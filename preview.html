@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sathya Balla — AI/ML Engineer (Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0a0d12; --bg-raised: #0d1117; --surface: #12161d; --surface-hover: #171c25;
+  --border: #212730; --border-strong: #2c3340;
+  --text-primary: #e8eaee; --text-secondary: #8b93a1; --text-tertiary: #565e6b;
+  --accent: #4c8eff; --accent-dim: #2f5aa8; --accent-soft: rgba(76,142,255,0.1);
+  --risk-high: #f2555a; --risk-high-soft: rgba(242,85,90,0.12);
+  --risk-medium: #f2a93b; --risk-medium-soft: rgba(242,169,59,0.12);
+  --risk-low: #34d399; --risk-low-soft: rgba(52,211,153,0.12);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --max-width: 1080px; --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); -webkit-font-smoothing:antialiased; line-height:1.5; }
+a { color:inherit; text-decoration:none; }
+ul { margin:0; padding:0; list-style:none; }
+h1,h2,h3 { margin:0; font-weight:700; letter-spacing:-0.02em; }
+p { margin:0; }
+.container { max-width:var(--max-width); margin:0 auto; padding:0 24px; }
+.section { padding:96px 0; border-top:1px solid var(--border); }
+.section:first-of-type { border-top:none; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+.eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.section-heading { font-size:clamp(28px,3.2vw,38px); margin-bottom:48px; max-width:640px; }
+
+/* nav */
+.nav { position:sticky; top:0; z-index:50; background:rgba(10,13,18,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+.nav__inner { display:flex; align-items:center; justify-content:space-between; height:64px; }
+.nav__logo { font-family:var(--font-mono); font-weight:700; font-size:15px; width:34px; height:34px; border:1px solid var(--border-strong); border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
+.nav__links { display:flex; gap:32px; }
+.nav__links a { font-size:14px; color:var(--text-secondary); }
+.nav__links a:hover { color:var(--text-primary); }
+.nav__cta { font-size:13px; font-weight:600; padding:8px 16px; border:1px solid var(--border-strong); border-radius:999px; }
+.nav__cta:hover { border-color:var(--accent); color:var(--accent); }
+@media (max-width:720px){ .nav__links{display:none;} }
+
+/* hero */
+.hero { padding:96px 0 80px; position:relative; overflow:hidden; }
+.hero__inner { display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+.hero__eyebrow { font-family:var(--font-mono); font-size:13px; color:var(--text-secondary); margin:0 0 20px; }
+.hero__title { font-size:clamp(34px,4.6vw,54px); line-height:1.12; letter-spacing:-.02em; margin-bottom:24px; }
+.hero__accent { color:var(--accent); }
+.hero__lede { font-size:17px; color:var(--text-secondary); max-width:480px; margin-bottom:36px; }
+.hero__actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:28px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600; }
+.btn--primary { background:var(--accent); color:#06090f; }
+.btn--primary:hover { background:#6ba1ff; }
+.btn--ghost { border:1px solid var(--border-strong); color:var(--text-secondary); font-family:var(--font-mono); font-weight:500; font-size:13px; }
+.btn--ghost:hover { border-color:var(--accent); color:var(--text-primary); }
+.hero__socials { display:flex; gap:20px; }
+.hero__socials a { font-size:13px; color:var(--text-tertiary); }
+.hero__socials a:hover { color:var(--accent); }
+.hero__terminal { background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius); overflow:hidden; box-shadow:0 24px 60px -24px rgba(0,0,0,.6); }
+.terminal__bar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--border); background:var(--bg-raised); }
+.terminal__dot { width:9px; height:9px; border-radius:50%; background:var(--border-strong); }
+.terminal__label { margin-left:8px; font-family:var(--font-mono); font-size:12px; color:var(--text-tertiary); }
+.terminal__body { padding:22px 20px 26px; font-family:var(--font-mono); font-size:13.5px; min-height:220px; }
+.terminal__prompt { display:flex; align-items:center; gap:6px; color:var(--text-tertiary); margin-bottom:14px; }
+.terminal__prompt::before { content:"$ run"; }
+.terminal__system { color:var(--accent); }
+.terminal__cursor { display:inline-block; width:7px; height:15px; background:var(--accent); animation:blink 1s steps(1) infinite; }
+@keyframes blink { 50%{opacity:0;} }
+.json-block { padding-left:4px; }
+.json-brace { color:var(--text-secondary); display:block; }
+.json-line { padding-left:20px; line-height:1.9; }
+.json-key { color:#7dd3fc; }
+.json-colon { color:var(--text-tertiary); margin-right:6px; }
+.json-str { color:#a5d6ff; }
+.json-num { color:#f2a93b; }
+.json-bool { color:#c792ea; }
+.risk-high { color:var(--risk-high); } .risk-medium { color:var(--risk-medium); } .risk-low { color:var(--risk-low); }
+@media (max-width:860px){ .hero__inner{grid-template-columns:1fr;} .hero{padding-top:48px;} }
+
+/* about */
+.about__grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:64px; margin-top:24px; }
+.about__copy p { font-size:17px; line-height:1.75; color:var(--text-secondary); margin-bottom:20px; }
+.about__copy p:first-child { color:var(--text-primary); font-size:19px; }
+.about__pillars { display:flex; flex-direction:column; gap:28px; }
+.pillar { display:flex; gap:20px; padding-bottom:28px; border-bottom:1px solid var(--border); }
+.pillar:last-child { border-bottom:none; padding-bottom:0; }
+.pillar__number { font-family:var(--font-mono); font-size:13px; color:var(--accent); padding-top:3px; flex-shrink:0; }
+.pillar__title { font-size:17px; margin-bottom:8px; }
+.pillar__desc { font-size:14.5px; color:var(--text-secondary); line-height:1.65; }
+@media (max-width:860px){ .about__grid{grid-template-columns:1fr; gap:40px;} }
+
+/* experience */
+.job { display:grid; grid-template-columns:140px 1fr; gap:32px; padding:36px 0; border-top:1px solid var(--border); }
+.job__dates { font-family:var(--font-mono); font-size:13px; color:var(--text-tertiary); display:flex; flex-direction:column; gap:4px; padding-top:4px; }
+.job__dates-sep { color:var(--border-strong); }
+.job__head { margin-bottom:16px; }
+.job__role { font-size:20px; margin-bottom:6px; }
+.job__company { font-size:14.5px; color:var(--accent); font-weight:600; margin-bottom:4px; }
+.job__domain { color:var(--text-tertiary); font-weight:500; }
+.job__project { font-size:14px; color:var(--text-tertiary); font-style:italic; }
+.job__bullets { display:flex; flex-direction:column; gap:10px; }
+.job__bullets li { position:relative; padding-left:18px; font-size:14.5px; line-height:1.65; color:var(--text-secondary); }
+.job__bullets li::before { content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--border-strong); }
+@media (max-width:720px){ .job{grid-template-columns:1fr; gap:12px;} .job__dates{flex-direction:row;} }
+
+/* projects */
+.project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.project-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; display:flex; flex-direction:column; gap:16px; }
+.project-card:hover { border-color:var(--border-strong); }
+.project-card--flagship { grid-column:span 3; display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:start; border-color:var(--accent-dim); background:linear-gradient(160deg,var(--surface) 0%,var(--bg-raised) 100%); }
+.project-card--flagship .project-card__head, .project-card--flagship .project-card__desc, .project-card--flagship .project-card__metric, .project-card--flagship .project-card__stack { grid-column:1; }
+.project-card--flagship .verdict-chip { grid-column:2; grid-row:1 / span 4; align-self:center; }
+.project-card__badge { grid-column:1/-1; font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); width:fit-content; }
+.project-card__head h3 { font-size:19px; margin-bottom:6px; }
+.project-card__tagline { font-size:13.5px; color:var(--text-tertiary); }
+.project-card__desc { font-size:14.5px; line-height:1.65; color:var(--text-secondary); }
+.project-card__metric { font-family:var(--font-mono); font-size:12.5px; color:var(--risk-low); background:var(--risk-low-soft); padding:6px 10px; border-radius:6px; width:fit-content; }
+.project-card__stack { display:flex; flex-wrap:wrap; gap:8px; }
+.stack-chip { font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary); border:1px solid var(--border-strong); border-radius:999px; padding:4px 10px; }
+.project-card__link { font-size:13px; font-weight:600; color:var(--accent); margin-top:auto; }
+.verdict-chip { font-family:var(--font-mono); font-size:12.5px; background:var(--bg-raised); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+.verdict-chip__row { display:flex; justify-content:space-between; gap:12px; }
+.verdict-chip__key { color:var(--text-tertiary); }
+.verdict-chip__val { color:var(--text-primary); text-align:right; }
+.tone--high{color:var(--risk-high);} .tone--medium{color:var(--risk-medium);} .tone--low{color:var(--risk-low);}
+@media (max-width:940px){ .project-grid{grid-template-columns:1fr;} .project-card--flagship{grid-column:span 1; grid-template-columns:1fr;} .project-card--flagship .verdict-chip{grid-column:1; grid-row:auto;} }
+
+/* skills */
+.skills__grid { display:grid; grid-template-columns:repeat(2,1fr); gap:32px 48px; }
+.skills__label { font-family:var(--font-mono); font-size:13px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:.06em; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+.skills__chips { display:flex; flex-wrap:wrap; gap:10px; }
+.skill-chip { font-size:13.5px; color:var(--text-secondary); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:7px 12px; }
+.skill-chip:hover { border-color:var(--accent); color:var(--text-primary); }
+@media (max-width:720px){ .skills__grid{grid-template-columns:1fr;} }
+
+/* certifications */
+.cert-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.cert-card { border:1px solid var(--border); border-radius:var(--radius); padding:22px; background:var(--surface); }
+.cert-card__year { font-family:var(--font-mono); font-size:12px; color:var(--accent); }
+.cert-card__name { font-size:15.5px; margin:10px 0 6px; line-height:1.4; }
+.cert-card__issuer { font-size:13px; color:var(--text-tertiary); }
+@media (max-width:720px){ .cert-grid{grid-template-columns:1fr;} }
+
+/* education */
+.edu-card { display:flex; justify-content:space-between; align-items:center; border:1px solid var(--border); border-radius:var(--radius); padding:26px 28px; background:var(--surface); flex-wrap:wrap; gap:16px; }
+.edu-card__degree { font-size:18px; margin-bottom:6px; }
+.edu-card__school { font-size:14px; color:var(--text-secondary); }
+.edu-card__meta { display:flex; flex-direction:column; align-items:flex-end; gap:6px; font-family:var(--font-mono); font-size:13px; color:var(--text-tertiary); }
+
+/* footer */
+.footer { border-top:1px solid var(--border); margin-top:40px; }
+.footer__top { padding:96px 0 56px; text-align:center; }
+.footer__heading { font-size:clamp(28px,4vw,44px); margin-bottom:16px; }
+.footer__sub { color:var(--text-secondary); font-size:16px; margin-bottom:36px; }
+.footer__links { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+.ticker { border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; padding:18px 0; }
+.ticker__track { display:flex; width:max-content; animation:scroll 32s linear infinite; }
+@keyframes scroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.ticker__item { font-family:var(--font-mono); font-size:14px; color:var(--text-tertiary); display:inline-flex; align-items:center; gap:24px; padding:0 24px; white-space:nowrap; }
+.ticker__dot { color:var(--accent); }
+.footer__bottom { padding:28px 0 40px; display:flex; justify-content:space-between; font-size:13px; color:var(--text-tertiary); flex-wrap:wrap; gap:10px; }
+@media (prefers-reduced-motion: reduce){ .ticker__track{animation:none;} html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="nav__logo">SB</a>
+    <nav class="nav__links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav__cta" href="mailto:sathyaballa39@gmail.com">Get in touch</a>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">AI Engineer · Data Scientist · ML Engineer</p>
+      <h1 class="hero__title">I'm Sathya — an AI/ML Engineer<br/>building <span class="hero__accent">production GenAI</span> systems.</h1>
+      <p class="hero__lede">3+ years shipping RAG pipelines, multi-agent LLM workflows, and predictive models across banking, healthcare, and e-commerce — on AWS, Azure, and GCP.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">View Projects</a>
+        <a class="btn btn--ghost" href="mailto:sathyaballa39@gmail.com">sathyaballa39@gmail.com</a>
+      </div>
+      <div class="hero__socials">
+        <a href="https://github.com/Sathyanarayana6" target="_blank">GitHub</a>
+        <a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero__terminal">
+      <div class="terminal__bar"><span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__label">verdict.json</span></div>
+      <div class="terminal__body">
+        <div class="terminal__prompt"><span class="terminal__system" id="tSystem">aml-investigation-assistant</span><span class="terminal__cursor"></span></div>
+        <div class="json-block" id="tJson"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <div class="container">
+    <p class="eyebrow">About Me</p>
+    <div class="about__grid">
+      <div class="about__copy">
+        <p>I'm an AI/ML Engineer with 3+ years of experience designing and shipping GenAI, machine learning, and data science systems across banking, healthcare, and e-commerce.</p>
+        <p>My work centers on production RAG pipelines, multi-agent LLM orchestration, and predictive modeling — deployed on AWS, Azure, and GCP and measured in real accuracy, cost, and latency gains, not just notebook metrics.</p>
+        <p>Currently building GenAI-driven banking intelligence systems at JPMorgan Chase, where multi-agent workflows now support credit risk, fraud, and document-automation decisions in production.</p>
+      </div>
+      <div class="about__pillars">
+        <div class="pillar"><span class="pillar__number">01</span><div><h3 class="pillar__title">GenAI & LLM Systems</h3><p class="pillar__desc">RAG architectures, multi-agent orchestration with LangGraph / CrewAI / AutoGen, Model Context Protocol tool integration, and prompt evaluation with LangSmith and RAGAS.</p></div></div>
+        <div class="pillar"><span class="pillar__number">02</span><div><h3 class="pillar__title">Production ML & MLOps</h3><p class="pillar__desc">Ensemble models, time-series forecasting, and feature engineering shipped through MLflow, Airflow, Kubernetes, Terraform, and FastAPI — with experiment governance built in.</p></div></div>
+        <div class="pillar"><span class="pillar__number">03</span><div><h3 class="pillar__title">Cloud & Data Engineering</h3><p class="pillar__desc">AWS (Lambda, SageMaker, Glue, Kinesis, Redshift), Azure (Azure ML, AKS, Azure OpenAI), and GCP (BigQuery, Vertex AI) pipelines processing millions of records a day.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section experience">
+  <div class="container">
+    <p class="eyebrow">Work Experience</p>
+    <h2 class="section-heading">Three years of shipping ML systems that make real decisions.</h2>
+    <div class="timeline">
+      <article class="job">
+        <div class="job__dates"><span>Jan 2025</span><span class="job__dates-sep">→</span><span>Present</span></div>
+        <div class="job__content">
+          <div class="job__head"><h3 class="job__role">Generative AI Engineer (Data Scientist)</h3><p class="job__company">JPMorgan Chase <span class="job__domain">· Banking & Financial Services</span></p><p class="job__project">Generative AI-Driven Banking Intelligence Platform</p></div>
+          <ul class="job__bullets">
+            <li>Built a RAG pipeline using LangChain and LangGraph over 500K+ banking transactions, customer profiles, and loan records — cutting manual data retrieval time by 60%.</li>
+            <li>Designed multi-agent LLM workflows in LangGraph for automated credit risk assessment, using LangSmith for prompt optimization — improving response accuracy from 73% to 92% across 1,200+ test cases.</li>
+            <li>Deployed OpenAI text-embedding-3 vectors with Pinecone semantic search over unstructured financial documents, reducing hallucination rate by 40% in credit underwriting recommendations.</li>
+            <li>Delivered 3 GenAI proofs of concept — document extraction, fraud detection alerts, customer service chatbot — using MCP and n8n automation, accelerating delivery cycles by 25%.</li>
+            <li>Deployed inference APIs on AWS Lambda and API Gateway serving 10K+ daily requests at &lt;500ms latency, cutting loan pre-approval decision time from 48 hours to 4 hours.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job__dates"><span>Mar 2022</span><span class="job__dates-sep">→</span><span>Jul 2023</span></div>
+        <div class="job__content">
+          <div class="job__head"><h3 class="job__role">Machine Learning Engineer (Data Scientist)</h3><p class="job__company">Optum <span class="job__domain">· Healthcare</span></p><p class="job__project">Predictive Analytics & Patient Risk Stratification System</p></div>
+          <ul class="job__bullets">
+            <li>Developed ensemble models (Logistic Regression, Random Forest, XGBoost) on 85K+ admission records, reaching 87% accuracy on 30-day readmission prediction with 20% fewer false negatives than legacy rules.</li>
+            <li>Built end-to-end ML pipelines with scikit-learn and Apache Airflow — automated preprocessing, feature engineering, and hyperparameter tuning — cutting model development time from 6 weeks to 2.</li>
+            <li>Containerized inference services with Docker on Azure AKS with auto-scaling, serving 5K+ daily predictions at 99.5% uptime and &lt;200ms response time for clinical decision support.</li>
+            <li>Provisioned reproducible infrastructure with Terraform and tracked 150+ model iterations in MLflow for HIPAA-compliant experiment governance.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="job__dates"><span>Jan 2021</span><span class="job__dates-sep">→</span><span>Feb 2022</span></div>
+        <div class="job__content">
+          <div class="job__head"><h3 class="job__role">Data Scientist</h3><p class="job__company">Amazon <span class="job__domain">· Retail & E-Commerce</span></p><p class="job__project">Customer Behavior Analytics & Demand Forecasting Platform</p></div>
+          <ul class="job__bullets">
+            <li>Analyzed 3.2M+ transactions across 450K customers with Random Forest and XGBoost, improving demand forecast accuracy from 68% to 83% (MAPE 32% → 17%).</li>
+            <li>Engineered 35+ predictive features — RFM scores, seasonal patterns, product co-occurrence, CLV — increasing precision by 22% for high-value customer identification.</li>
+            <li>Built AWS Redshift / S3 / Kinesis pipelines processing 50GB+ daily transactions across 15+ sources at 99.7% reliability.</li>
+            <li>Ran A/B tests across 12 campaigns with 40K+ users per variant, surfacing 3 campaigns with 18–25% conversion lift that shaped $2M in quarterly ad spend.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section projects">
+  <div class="container">
+    <p class="eyebrow">Portfolio</p>
+    <h2 class="section-heading">Systems built to be trusted before they're deployed.</h2>
+    <div class="project-grid">
+      <article class="project-card project-card--flagship">
+        <span class="project-card__badge">Flagship Project</span>
+        <div class="project-card__head"><h3>AML Investigation Assistant</h3><p class="project-card__tagline">Multi-agent AML investigation system on AWS Bedrock</p></div>
+        <p class="project-card__desc">A multi-agent system (LangGraph orchestration) that investigates suspicious transactions for structuring, smurfing, layering, and circular-transfer patterns — cutting analyst triage time by automating context-gathering before human sign-off.</p>
+        <div class="project-card__stack"><span class="stack-chip">AWS Lambda</span><span class="stack-chip">Bedrock</span><span class="stack-chip">LangGraph</span><span class="stack-chip">DynamoDB</span><span class="stack-chip">Streamlit</span><span class="stack-chip">Python</span></div>
+        <div class="verdict-chip">
+          <div class="verdict-chip__row"><span class="verdict-chip__key">patterns_found</span><span class="verdict-chip__val">STRUCTURING</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">risk_score</span><span class="verdict-chip__val tone--high">HIGH</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">confidence</span><span class="verdict-chip__val">0.92</span></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__head"><h3>DeltaPack Fraud Analyst</h3><p class="project-card__tagline">QLoRA fine-tuned LLM fraud analyst on SageMaker</p></div>
+        <p class="project-card__desc">Fine-tuned Qwen 2.5 3B Instruct via QLoRA on AWS SageMaker to act as a fraud analyst, producing structured JSON verdicts from card-transaction features. Trained on 6,000 instruction examples from the IEEE-CIS fraud dataset; merged and deployed via Bedrock Custom Model Import with a live Streamlit demo.</p>
+        <p class="project-card__metric">+18 pts accuracy over base model (54% → 72%)</p>
+        <div class="project-card__stack"><span class="stack-chip">PyTorch</span><span class="stack-chip">Hugging Face</span><span class="stack-chip">SageMaker</span><span class="stack-chip">Bedrock</span><span class="stack-chip">Streamlit</span></div>
+        <div class="verdict-chip">
+          <div class="verdict-chip__row"><span class="verdict-chip__key">is_fraud</span><span class="verdict-chip__val">true</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">risk_level</span><span class="verdict-chip__val tone--medium">MEDIUM</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">recommended_action</span><span class="verdict-chip__val">REVIEW</span></div>
+        </div>
+        <a class="project-card__link" href="https://github.com/Sathyanarayana6/deltapack-fraud-analyst" target="_blank">View on GitHub ↗</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__head"><h3>AskBedrock</h3><p class="project-card__tagline">Serverless Claude API on AWS Lambda + Bedrock</p></div>
+        <p class="project-card__desc">Serverless LLM inference API for real-time Claude Haiku access via the Converse API with cross-region inference profiles. Least-privilege IAM roles scoped to a single foundation model ARN enforce zero-trust access across every invocation.</p>
+        <div class="project-card__stack"><span class="stack-chip">AWS Lambda</span><span class="stack-chip">Bedrock</span><span class="stack-chip">IAM</span><span class="stack-chip">Python</span></div>
+        <div class="verdict-chip">
+          <div class="verdict-chip__row"><span class="verdict-chip__key">status</span><span class="verdict-chip__val tone--low">DEPLOYED</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">latency_ms</span><span class="verdict-chip__val">480</span></div>
+          <div class="verdict-chip__row"><span class="verdict-chip__key">access</span><span class="verdict-chip__val">ZERO_TRUST</span></div>
+        </div>
+        <a class="project-card__link" href="https://github.com/Sathyanarayana6/askbedrock" target="_blank">View on GitHub ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section skills">
+  <div class="container">
+    <p class="eyebrow">Technical Skillset</p>
+    <h2 class="section-heading">Tools I reach for in production, not just in notebooks.</h2>
+    <div class="skills__grid">
+      <div class="skills__group"><h3 class="skills__label">Languages & ML/DL</h3><div class="skills__chips">
+        <span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">Scikit-learn</span><span class="skill-chip">TensorFlow</span><span class="skill-chip">PyTorch</span><span class="skill-chip">XGBoost</span><span class="skill-chip">LightGBM</span><span class="skill-chip">CatBoost</span><span class="skill-chip">BERT</span><span class="skill-chip">GPT Models</span>
+      </div></div>
+      <div class="skills__group"><h3 class="skills__label">GenAI, LLMs & Agents</h3><div class="skills__chips">
+        <span class="skill-chip">LangChain</span><span class="skill-chip">LangGraph</span><span class="skill-chip">LangSmith</span><span class="skill-chip">CrewAI</span><span class="skill-chip">AutoGen</span><span class="skill-chip">RAG Architectures</span><span class="skill-chip">MCP</span><span class="skill-chip">Hugging Face Transformers</span><span class="skill-chip">OpenAI APIs</span>
+      </div></div>
+      <div class="skills__group"><h3 class="skills__label">Data & MLOps</h3><div class="skills__chips">
+        <span class="skill-chip">PySpark</span><span class="skill-chip">Kafka</span><span class="skill-chip">Snowflake</span><span class="skill-chip">Redshift</span><span class="skill-chip">Airflow</span><span class="skill-chip">MLflow</span><span class="skill-chip">Kubernetes</span><span class="skill-chip">Docker</span><span class="skill-chip">Terraform</span><span class="skill-chip">FastAPI</span><span class="skill-chip">GitHub Actions</span>
+      </div></div>
+      <div class="skills__group"><h3 class="skills__label">Cloud & Evaluation</h3><div class="skills__chips">
+        <span class="skill-chip">AWS</span><span class="skill-chip">Azure</span><span class="skill-chip">GCP</span><span class="skill-chip">FAISS</span><span class="skill-chip">Pinecone</span><span class="skill-chip">Chroma</span><span class="skill-chip">SHAP</span><span class="skill-chip">RAGAS</span><span class="skill-chip">ROC-AUC</span><span class="skill-chip">Tableau</span><span class="skill-chip">Power BI</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="section certifications">
+  <div class="container">
+    <p class="eyebrow">Certifications</p>
+    <div class="cert-grid">
+      <div class="cert-card"><span class="cert-card__year">2024</span><h3 class="cert-card__name">AWS Certified Machine Learning – Specialty</h3><p class="cert-card__issuer">Amazon Web Services</p></div>
+      <div class="cert-card"><span class="cert-card__year">2023</span><h3 class="cert-card__name">Google Professional Machine Learning Engineer</h3><p class="cert-card__issuer">Google Cloud</p></div>
+      <div class="cert-card"><span class="cert-card__year">2025</span><h3 class="cert-card__name">Microsoft Certified: Azure AI Engineer Associate</h3><p class="cert-card__issuer">Microsoft (AI-102)</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section education">
+  <div class="container">
+    <p class="eyebrow">Academic Background</p>
+    <div class="edu-card">
+      <div><h3 class="edu-card__degree">B.E. in Information Technology</h3><p class="edu-card__school">Chaitanya Bharathi Institute of Technology, Hyderabad</p></div>
+      <div class="edu-card__meta"><span>Jul 2018 — May 2022</span><span>GPA 3.5 / 4.0</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="footer">
+  <div class="container footer__top">
+    <h2 class="footer__heading">Let's build something that ships.</h2>
+    <p class="footer__sub">Open to conversations about GenAI, applied ML, and production AI systems.</p>
+    <div class="footer__links">
+      <a href="mailto:sathyaballa39@gmail.com" class="btn btn--primary">sathyaballa39@gmail.com</a>
+      <a href="https://github.com/Sathyanarayana6" target="_blank" class="btn btn--ghost">GitHub</a>
+      <a href="#" target="_blank" class="btn btn--ghost">LinkedIn</a>
+    </div>
+  </div>
+  <div class="ticker"><div class="ticker__track" id="tickerTrack"></div></div>
+  <div class="container footer__bottom">
+    <span id="copyYear">© 2026 Sathya Balla. All rights reserved.</span>
+    <span>Built with React.</span>
+  </div>
+</footer>
+
+<script>
+// Hero JSON rotator
+const verdicts = [
+  { system: "aml-investigation-assistant", rows: [["patterns_found","STRUCTURING",""],["risk_score","HIGH","risk-high"],["confidence","0.92",""]] },
+  { system: "deltapack-fraud-analyst", rows: [["is_fraud","true",""],["risk_level","MEDIUM","risk-medium"],["recommended_action","REVIEW",""]] },
+  { system: "credit-risk-agent", rows: [["decision","APPROVED","risk-low"],["accuracy","0.92",""],["latency_ms","480",""]] },
+];
+let vi = 0;
+const tSystem = document.getElementById('tSystem');
+const tJson = document.getElementById('tJson');
+function renderVerdict(v) {
+  tSystem.textContent = v.system;
+  let html = '<span class="json-brace">{</span>';
+  v.rows.forEach(([k,val,cls]) => {
+    html += `<div class="json-line"><span class="json-key">${k}</span><span class="json-colon">:</span><span class="json-val ${cls}">${val}</span></div>`;
+  });
+  html += '<span class="json-brace">}</span>';
+  tJson.innerHTML = html;
+}
+renderVerdict(verdicts[0]);
+setInterval(() => { vi = (vi + 1) % verdicts.length; renderVerdict(verdicts[vi]); }, 3200);
+
+// Ticker
+const skills = ["Python","PyTorch","TensorFlow","LangGraph","LangChain","AWS Bedrock","SageMaker","Azure OpenAI","GCP Vertex AI","Kubernetes","Docker","Kafka","Snowflake","Terraform","FastAPI","Pinecone","RAGAS"];
+const doubled = [...skills, ...skills];
+document.getElementById('tickerTrack').innerHTML = doubled.map(s => `<span class="ticker__item">${s}<span class="ticker__dot">•</span></span>`).join('');
+
+document.getElementById('copyYear').textContent = `© ${new Date().getFullYear()} Sathya Balla. All rights reserved.`;
+</script>
+</body>
+</html>

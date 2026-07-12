@@ -1,0 +1,239 @@
+.hero {
+  padding: 96px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  right: -160px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+}
+
+.hero__title {
+  font-size: clamp(34px, 4.6vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.hero__accent {
+  color: var(--accent);
+}
+
+.hero__lede {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #06090f;
+}
+
+.btn--primary:hover {
+  transform: translateY(-1px);
+  background: #6ba1ff;
+}
+
+.btn--ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.hero__socials {
+  display: flex;
+  gap: 20px;
+}
+
+.hero__socials a {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__socials a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Terminal / signature element ------------------------------------------ */
+.hero__terminal {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.terminal__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.terminal__label {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.terminal__body {
+  padding: 22px 20px 26px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  min-height: 220px;
+}
+
+.terminal__prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  margin-bottom: 14px;
+}
+
+.terminal__prompt::before {
+  content: "$ run";
+  color: var(--text-tertiary);
+}
+
+.terminal__system {
+  color: var(--accent);
+}
+
+.terminal__cursor {
+  width: 7px;
+  height: 15px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.json-block {
+  padding-left: 4px;
+}
+
+.json-brace {
+  color: var(--text-secondary);
+  display: block;
+}
+
+.json-line {
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.json-key {
+  color: #7dd3fc;
+}
+
+.json-colon {
+  color: var(--text-tertiary);
+  margin-right: 6px;
+}
+
+.json-val {
+  color: var(--text-primary);
+}
+
+.json-str {
+  color: #a5d6ff;
+}
+
+.json-num {
+  color: #f2a93b;
+}
+
+.json-bool {
+  color: #c792ea;
+}
+
+.risk-high {
+  color: var(--risk-high);
+}
+
+.risk-medium {
+  color: var(--risk-medium);
+}
+
+.risk-low {
+  color: var(--risk-low);
+}
+
+@media (max-width: 860px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding-top: 48px;
+  }
+}

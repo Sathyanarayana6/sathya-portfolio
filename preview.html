@@ -6,80 +6,81 @@
 <title>Sathya Balla — AI/ML Engineer (Preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg: #0a0d12; --bg-raised: #0d1117; --surface: #12161d; --surface-hover: #171c25;
-  --border: #212730; --border-strong: #2c3340;
-  --text-primary: #e8eaee; --text-secondary: #8b93a1; --text-tertiary: #565e6b;
-  --accent: #4c8eff; --accent-dim: #2f5aa8; --accent-soft: rgba(76,142,255,0.1);
-  --risk-high: #f2555a; --risk-high-soft: rgba(242,85,90,0.12);
-  --risk-medium: #f2a93b; --risk-medium-soft: rgba(242,169,59,0.12);
-  --risk-low: #34d399; --risk-low-soft: rgba(52,211,153,0.12);
+  --bg: #f4f1e9; --bg-alt: #ece8de; --surface: #ffffff; --surface-hover: #fbf9f4;
+  --border: #e2ddcf; --border-strong: #d3cbb8;
+  --text-primary: #211f1b; --text-secondary: #6f6c62; --text-tertiary: #9a9689;
+  --accent: #8a5a42; --accent-dim: #6e4633; --accent-soft: rgba(138,90,66,0.1);
+  --risk-high: #b5493a; --risk-high-soft: rgba(181,73,58,0.1);
+  --risk-medium: #ad7f34; --risk-medium-soft: rgba(173,127,52,0.1);
+  --risk-low: #4c7a5e; --risk-low-soft: rgba(76,122,94,0.1);
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-sans: "Inter", -apple-system, sans-serif;
-  --max-width: 1080px; --radius: 10px;
+  --font-display: "Playfair Display", Georgia, serif;
+  --max-width: 1080px; --radius: 12px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin:0; background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); -webkit-font-smoothing:antialiased; line-height:1.5; }
 a { color:inherit; text-decoration:none; }
 ul { margin:0; padding:0; list-style:none; }
-h1,h2,h3 { margin:0; font-weight:700; letter-spacing:-0.02em; }
+h1,h2,h3 { margin:0; font-family:var(--font-display); font-weight:700; letter-spacing:-0.01em; }
 p { margin:0; }
 .container { max-width:var(--max-width); margin:0 auto; padding:0 24px; }
 .section { padding:96px 0; border-top:1px solid var(--border); }
 .section:first-of-type { border-top:none; }
-.eyebrow { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
-.eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.about, .projects, .education { background: var(--bg-alt); }
+.eyebrow { display:inline-block; font-family:var(--font-sans); font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text-tertiary); margin-bottom:14px; }
 .section-heading { font-size:clamp(28px,3.2vw,38px); margin-bottom:48px; max-width:640px; }
 
 /* nav */
-.nav { position:sticky; top:0; z-index:50; background:rgba(10,13,18,.8); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-.nav__inner { display:flex; align-items:center; justify-content:space-between; height:64px; }
-.nav__logo { font-family:var(--font-mono); font-weight:700; font-size:15px; width:34px; height:34px; border:1px solid var(--border-strong); border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
+.nav { position:sticky; top:0; z-index:50; background:rgba(244,241,233,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+.nav__inner { display:flex; align-items:center; justify-content:space-between; height:76px; }
+.nav__logo { font-family:var(--font-display); font-style:italic; font-weight:700; font-size:24px; color:var(--text-primary); }
 .nav__links { display:flex; gap:32px; }
 .nav__links a { font-size:14px; color:var(--text-secondary); }
-.nav__links a:hover { color:var(--text-primary); }
-.nav__cta { font-size:13px; font-weight:600; padding:8px 16px; border:1px solid var(--border-strong); border-radius:999px; }
-.nav__cta:hover { border-color:var(--accent); color:var(--accent); }
+.nav__links a:hover { color:var(--accent); }
 @media (max-width:720px){ .nav__links{display:none;} }
 
 /* hero */
 .hero { padding:96px 0 80px; position:relative; overflow:hidden; }
 .hero__inner { display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
-.hero__eyebrow { font-family:var(--font-mono); font-size:13px; color:var(--text-secondary); margin:0 0 20px; }
-.hero__title { font-size:clamp(34px,4.6vw,54px); line-height:1.12; letter-spacing:-.02em; margin-bottom:24px; }
-.hero__accent { color:var(--accent); }
-.hero__lede { font-size:17px; color:var(--text-secondary); max-width:480px; margin-bottom:36px; }
-.hero__actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:28px; }
-.btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600; }
-.btn--primary { background:var(--accent); color:#06090f; }
-.btn--primary:hover { background:#6ba1ff; }
-.btn--ghost { border:1px solid var(--border-strong); color:var(--text-secondary); font-family:var(--font-mono); font-weight:500; font-size:13px; }
-.btn--ghost:hover { border-color:var(--accent); color:var(--text-primary); }
+.hero__badge { display:inline-flex; align-items:center; gap:9px; font-family:var(--font-sans); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:8px 16px; margin-bottom:28px; }
+.hero__badge-dot { width:7px; height:7px; border-radius:50%; background:var(--risk-low); }
+.hero__title { font-size:clamp(36px,4.8vw,58px); line-height:1.15; letter-spacing:-.01em; margin-bottom:24px; font-weight:700; }
+.hero__accent { color:var(--accent); font-style:italic; }
+.hero__lede { font-family:var(--font-sans); font-size:17px; line-height:1.6; color:var(--text-secondary); max-width:480px; margin-bottom:36px; }
+.hero__actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:32px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 26px; border-radius:999px; font-family:var(--font-sans); font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.btn--primary { background:transparent; border:1.5px solid var(--text-primary); color:var(--text-primary); }
+.btn--primary:hover { background:var(--text-primary); color:var(--bg); }
+.btn--ghost { border:1px solid var(--border-strong); color:var(--text-secondary); font-weight:600; text-transform:none; letter-spacing:normal; }
+.btn--ghost:hover { border-color:var(--accent); color:var(--accent); }
 .hero__socials { display:flex; gap:20px; }
-.hero__socials a { font-size:13px; color:var(--text-tertiary); }
+.hero__socials a { font-family:var(--font-sans); font-size:13px; font-weight:500; color:var(--text-tertiary); }
 .hero__socials a:hover { color:var(--accent); }
-.hero__terminal { background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius); overflow:hidden; box-shadow:0 24px 60px -24px rgba(0,0,0,.6); }
-.terminal__bar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--border); background:var(--bg-raised); }
+.hero__terminal { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:0 20px 44px -28px rgba(33,31,27,.35); }
+.terminal__bar { display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid var(--border); background:var(--bg-alt); }
 .terminal__dot { width:9px; height:9px; border-radius:50%; background:var(--border-strong); }
 .terminal__label { margin-left:8px; font-family:var(--font-mono); font-size:12px; color:var(--text-tertiary); }
-.terminal__body { padding:22px 20px 26px; font-family:var(--font-mono); font-size:13.5px; min-height:220px; }
+.terminal__body { padding:24px 22px 28px; font-family:var(--font-mono); font-size:13.5px; min-height:220px; }
 .terminal__prompt { display:flex; align-items:center; gap:6px; color:var(--text-tertiary); margin-bottom:14px; }
 .terminal__prompt::before { content:"$ run"; }
-.terminal__system { color:var(--accent); }
+.terminal__system { color:var(--accent); font-weight:600; }
 .terminal__cursor { display:inline-block; width:7px; height:15px; background:var(--accent); animation:blink 1s steps(1) infinite; }
 @keyframes blink { 50%{opacity:0;} }
 .json-block { padding-left:4px; }
-.json-brace { color:var(--text-secondary); display:block; }
+.json-brace { color:var(--text-tertiary); display:block; }
 .json-line { padding-left:20px; line-height:1.9; }
-.json-key { color:#7dd3fc; }
+.json-key { color:var(--accent-dim); }
 .json-colon { color:var(--text-tertiary); margin-right:6px; }
-.json-str { color:#a5d6ff; }
-.json-num { color:#f2a93b; }
-.json-bool { color:#c792ea; }
-.risk-high { color:var(--risk-high); } .risk-medium { color:var(--risk-medium); } .risk-low { color:var(--risk-low); }
+.json-val { color:var(--text-primary); }
+.json-str { color:var(--text-primary); }
+.json-num { color:var(--accent); }
+.json-bool { color:var(--accent-dim); }
+.risk-high { color:var(--risk-high); font-weight:700; } .risk-medium { color:var(--risk-medium); font-weight:700; } .risk-low { color:var(--risk-low); font-weight:700; }
 @media (max-width:860px){ .hero__inner{grid-template-columns:1fr;} .hero{padding-top:48px;} }
 
 /* about */
@@ -89,7 +90,7 @@ p { margin:0; }
 .about__pillars { display:flex; flex-direction:column; gap:28px; }
 .pillar { display:flex; gap:20px; padding-bottom:28px; border-bottom:1px solid var(--border); }
 .pillar:last-child { border-bottom:none; padding-bottom:0; }
-.pillar__number { font-family:var(--font-mono); font-size:13px; color:var(--accent); padding-top:3px; flex-shrink:0; }
+.pillar__number { font-family:var(--font-sans); font-size:15px; font-weight:600; color:var(--text-tertiary); padding-top:3px; flex-shrink:0; }
 .pillar__title { font-size:17px; margin-bottom:8px; }
 .pillar__desc { font-size:14.5px; color:var(--text-secondary); line-height:1.65; }
 @media (max-width:860px){ .about__grid{grid-template-columns:1fr; gap:40px;} }
@@ -171,11 +172,10 @@ p { margin:0; }
 
 <header class="nav">
   <div class="container nav__inner">
-    <a href="#top" class="nav__logo">SB</a>
+    <a href="#top" class="nav__logo">Sathya B.</a>
     <nav class="nav__links">
       <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
-    <a class="nav__cta" href="mailto:sathyaballa39@gmail.com">Get in touch</a>
   </div>
 </header>
 
@@ -183,14 +183,14 @@ p { margin:0; }
 <section id="top" class="hero">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="hero__eyebrow">AI Engineer · Data Scientist · ML Engineer</p>
-      <h1 class="hero__title">I'm Sathya — an AI/ML Engineer<br/>building <span class="hero__accent">production GenAI</span> systems.</h1>
+      <span class="hero__badge"><span class="hero__badge-dot"></span>AI Engineer · Data Scientist · ML Engineer</span>
+      <h1 class="hero__title">I'm Sathya,<br/>an AI/ML Engineer building<br/><span class="hero__accent">production GenAI systems</span>.</h1>
       <p class="hero__lede">3+ years shipping RAG pipelines, multi-agent LLM workflows, and predictive models across banking, healthcare, and e-commerce — on AWS, Azure, and GCP.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#projects">View Projects</a>
-        <a class="btn btn--ghost" href="mailto:sathyaballa39@gmail.com">sathyaballa39@gmail.com</a>
+        <a class="btn btn--primary" href="#about">Learn More ↓</a>
       </div>
       <div class="hero__socials">
+        <a href="mailto:sathyaballa39@gmail.com">Email</a>
         <a href="https://github.com/Sathyanarayana6" target="_blank">GitHub</a>
         <a href="#" target="_blank">LinkedIn</a>
       </div>
@@ -215,9 +215,9 @@ p { margin:0; }
         <p>Currently building GenAI-driven banking intelligence systems at JPMorgan Chase, where multi-agent workflows now support credit risk, fraud, and document-automation decisions in production.</p>
       </div>
       <div class="about__pillars">
-        <div class="pillar"><span class="pillar__number">01</span><div><h3 class="pillar__title">GenAI & LLM Systems</h3><p class="pillar__desc">RAG architectures, multi-agent orchestration with LangGraph / CrewAI / AutoGen, Model Context Protocol tool integration, and prompt evaluation with LangSmith and RAGAS.</p></div></div>
-        <div class="pillar"><span class="pillar__number">02</span><div><h3 class="pillar__title">Production ML & MLOps</h3><p class="pillar__desc">Ensemble models, time-series forecasting, and feature engineering shipped through MLflow, Airflow, Kubernetes, Terraform, and FastAPI — with experiment governance built in.</p></div></div>
-        <div class="pillar"><span class="pillar__number">03</span><div><h3 class="pillar__title">Cloud & Data Engineering</h3><p class="pillar__desc">AWS (Lambda, SageMaker, Glue, Kinesis, Redshift), Azure (Azure ML, AKS, Azure OpenAI), and GCP (BigQuery, Vertex AI) pipelines processing millions of records a day.</p></div></div>
+        <div class="pillar"><span class="pillar__number">①</span><div><h3 class="pillar__title">GenAI & LLM Systems</h3><p class="pillar__desc">RAG architectures, multi-agent orchestration with LangGraph / CrewAI / AutoGen, Model Context Protocol tool integration, and prompt evaluation with LangSmith and RAGAS.</p></div></div>
+        <div class="pillar"><span class="pillar__number">②</span><div><h3 class="pillar__title">Production ML & MLOps</h3><p class="pillar__desc">Ensemble models, time-series forecasting, and feature engineering shipped through MLflow, Airflow, Kubernetes, Terraform, and FastAPI — with experiment governance built in.</p></div></div>
+        <div class="pillar"><span class="pillar__number">③</span><div><h3 class="pillar__title">Cloud & Data Engineering</h3><p class="pillar__desc">AWS (Lambda, SageMaker, Glue, Kinesis, Redshift), Azure (Azure ML, AKS, Azure OpenAI), and GCP (BigQuery, Vertex AI) pipelines processing millions of records a day.</p></div></div>
       </div>
     </div>
   </div>

@@ -56,25 +56,30 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="hero__eyebrow">{profile.eyebrow}</p>
+          <span className="hero__badge">
+            <span className="hero__badge-dot" />
+            {profile.eyebrow}
+          </span>
           <h1 className="hero__title">
-            I'm Sathya — an AI/ML Engineer
+            I'm Sathya,
             <br />
-            building <span className="hero__accent">production GenAI</span> systems.
+            an AI/ML Engineer building
+            <br />
+            <span className="hero__accent">production GenAI systems</span>.
           </h1>
           <p className="hero__lede">
             3+ years shipping RAG pipelines, multi-agent LLM workflows, and predictive models
             across banking, healthcare, and e-commerce — on AWS, Azure, and GCP.
           </p>
           <div className="hero__actions">
-            <a className="btn btn--primary" href="#projects">
-              View Projects
-            </a>
-            <a className="btn btn--ghost" href={`mailto:${profile.email}`}>
-              {profile.email}
+            <a className="btn btn--primary" href="#about">
+              Learn More ↓
             </a>
           </div>
           <div className="hero__socials">
+            <a href={`mailto:${profile.email}`} aria-label="Email">
+              Email
+            </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               GitHub
             </a>

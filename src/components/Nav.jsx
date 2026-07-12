@@ -14,7 +14,7 @@ export default function Nav() {
     <header className="nav">
       <div className="container nav__inner">
         <a href="#top" className="nav__logo" aria-label="Back to top">
-          {profile.initials}
+          Sathya B.
         </a>
         <nav className="nav__links">
           {links.map((l) => (
@@ -23,9 +23,6 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <a className="nav__cta" href={`mailto:${profile.email}`}>
-          Get in touch
-        </a>
       </div>
     </header>
   );

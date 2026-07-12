@@ -36,9 +36,10 @@
 }
 
 .pillar__number {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-tertiary);
   padding-top: 3px;
   flex-shrink: 0;
 }

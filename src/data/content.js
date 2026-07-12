@@ -24,19 +24,19 @@ export const about = {
   ],
   pillars: [
     {
-      number: "01",
+      number: "①",
       title: "GenAI & LLM Systems",
       description:
         "RAG architectures, multi-agent orchestration with LangGraph / CrewAI / AutoGen, Model Context Protocol tool integration, and prompt evaluation with LangSmith and RAGAS.",
     },
     {
-      number: "02",
+      number: "②",
       title: "Production ML & MLOps",
       description:
         "Ensemble models, time-series forecasting, and feature engineering shipped through MLflow, Airflow, Kubernetes, Terraform, and FastAPI — with experiment governance built in.",
     },
     {
-      number: "03",
+      number: "③",
       title: "Cloud & Data Engineering",
       description:
         "AWS (Lambda, SageMaker, Glue, Kinesis, Redshift), Azure (Azure ML, AKS, Azure OpenAI), and GCP (BigQuery, Vertex AI) pipelines processing millions of records a day.",
